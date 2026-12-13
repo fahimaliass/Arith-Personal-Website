@@ -1,0 +1,282 @@
+/* Fahim's Website v5 — extra styling layer (loads after style.css)
+   Adds: accessibility tools, dark / high-contrast themes, toast notifications,
+   search overlay, lists, tree, skills table, timeline, lightbox, link cards,
+   contact form, scroll-reveal and more animation. */
+
+/* ---------- Accessibility ---------- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 18px;border-radius:10px;background:var(--sky);color:var(--navy);font:600 .9rem "Montserrat",sans-serif;transition:top .2s}
+.skip-link:focus{top:10px}
+.tools{display:flex;gap:6px;align-items:center;margin-left:10px}
+.tools button{width:36px;height:36px;border:1.5px solid rgba(79,195,247,.5);border-radius:50%;background:transparent;color:var(--sky);font:600 .8rem "Montserrat",sans-serif;cursor:pointer;transition:.25s}
+.tools button:hover,.tools button[aria-pressed="true"]{background:var(--sky);color:var(--navy)}
+.nav-links a{padding:8px 12px}
+.navbar{gap:10px}
+.nav-wrap{display:flex;align-items:center}
+@media(max-width:1180px){
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:12px 6vw 18px;background:var(--navy)}
+ .nav-links.open{display:flex}
+ .nav-wrap{margin-left:auto}
+}
+html.hc{--card:#fff;--navy:#000;--blue-deep:#003c8f;--blue:#0050c8;--sky:#ffe600;--sky-soft:#fff;--blue-soft:#fff;--ice:#fff;--ink:#000;--muted:#000;--line:#000}
+html.hc body{background:var(--card);color:#000}
+html.hc .hero,html.hc .page-header,html.hc .explore{background:#000!important}
+html.hc a{text-decoration:underline}
+html.hc .card,html.hc .detail,html.hc .hobby,html.hc .exp-card,html.hc .table-wrap{border:2px solid #000}
+
+/* ---------- Dark mode ---------- */
+html[data-theme="dark"]{--card:#0f2238;--ice:#07121f;--ink:#e6f1fb;--muted:#9db4c9;--line:#1c3550;--blue-soft:#10253b;--shadow:0 10px 30px rgba(0,0,0,.5)}
+html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .detail,html[data-theme="dark"] .hobby,html[data-theme="dark"] .exp-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .contact-form,html[data-theme="dark"] .author-card,html[data-theme="dark"] details.acc{background:#0f2238}
+html[data-theme="dark"] .card{background:rgba(15,34,56,.96);color:var(--ink)}
+html[data-theme="dark"] .card h3,html[data-theme="dark"] .detail b,html[data-theme="dark"] .exp-body h3,html[data-theme="dark"] .hobby h3,html[data-theme="dark"] .sch-name,html[data-theme="dark"] .who,html[data-theme="dark"] .table-title{color:#e6f1fb}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] table.modern td.label{color:var(--sky)}
+html[data-theme="dark"] table.modern tbody tr:nth-child(even){background:#0c1d30}
+html[data-theme="dark"] table.modern tbody tr:hover{background:#15304d}
+html[data-theme="dark"] .detail::after{background:#15304d}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#0a1a2c;color:#e6f1fb;border-color:#24446a}
+
+/* ---------- Text formatting helpers ---------- */
+mark,.hl{background:linear-gradient(transparent 55%,rgba(79,195,247,.55) 55%);color:inherit;padding:0 3px}
+.u-wave{text-decoration:underline wavy var(--sky);text-underline-offset:5px}
+.c-blue{color:var(--blue)}.c-deep{color:var(--blue-deep);font-weight:600}
+.grad-text{background:linear-gradient(90deg,var(--blue-deep),var(--sky),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+abbr[title]{text-decoration:underline dotted var(--blue);cursor:help}
+sup,sub{font-size:.7em;color:var(--blue)}
+blockquote.quote{margin:22px 0;padding:18px 24px;border-left:6px solid var(--sky);background:var(--blue-soft);border-radius:0 18px 18px 0;font:italic 1.05rem "Lora",serif}
+blockquote.quote cite{display:block;margin-top:8px;font:600 .82rem "Montserrat",sans-serif;font-style:normal;color:var(--blue-deep)}
+pre.code{margin:20px 0;padding:20px 24px;border-radius:18px;background:#0a2540;color:#bfe6fb;font:.88rem/1.7 "Courier New",monospace;overflow-x:auto;box-shadow:var(--shadow);border-left:6px solid var(--sky)}
+pre.code b{color:#ffe082}pre.code i{color:#a5d6a7}
+kbd{padding:2px 8px;border-radius:6px;border:1px solid var(--line);border-bottom-width:3px;background:var(--card);color:var(--navy);font:600 .82rem "Outfit",sans-serif}
+del{color:var(--muted)}ins{color:#2e7d32;text-decoration:underline}
+.lead{font:1.12rem/1.9 "Lora",serif;max-width:760px}
+.section p+p{margin-top:12px}
+
+/* ---------- Toasts (notifications) ---------- */
+#toasts{position:fixed;top:78px;right:18px;z-index:300;display:grid;gap:10px;width:min(340px,calc(100vw - 36px))}
+.toast{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);border-left:5px solid var(--sky);animation:toastIn .45s cubic-bezier(.2,.9,.3,1.2);font-size:.9rem}
+.toast .ti{font-size:1.4rem}
+.toast b{display:block;font:600 .95rem "Montserrat",sans-serif;color:var(--sky)}
+.toast.out{animation:toastOut .4s forwards}
+@keyframes toastIn{from{transform:translateX(120%);opacity:0}}
+@keyframes toastOut{to{transform:translateX(120%);opacity:0}}
+
+/* ---------- Search overlay ---------- */
+.search-ov{position:fixed;inset:0;z-index:400;display:none;place-items:start center;padding:12vh 5vw;background:rgba(5,16,30,.78);backdrop-filter:blur(6px)}
+.search-ov.open{display:grid}
+.search-box{width:min(620px,100%);background:var(--card);border-radius:24px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+html[data-theme="dark"] .search-box{background:#0f2238}
+.search-box input{width:100%;padding:14px 18px;border:2px solid var(--sky);border-radius:14px;font:500 1rem "Poppins",sans-serif;outline:0}
+.search-box ul{list-style:none;margin-top:14px;max-height:48vh;overflow:auto}
+.search-box li a{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;color:var(--ink)}
+.search-box li a:hover,.search-box li a:focus{background:var(--blue-soft)}
+.search-box li small{color:var(--muted)}
+.search-hint{margin-top:10px;font-size:.8rem;color:var(--muted)}
+
+/* ---------- Reveal + animation ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.typing{border-right:3px solid var(--sky);padding-right:4px;animation:caret .8s steps(2,start) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.bubbles{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bubbles span{position:absolute;bottom:-60px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.6s infinite}
+@keyframes shine{to{left:140%}}
+.wiggle:hover{animation:wiggle .5s}
+@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,195,247,.6)}100%{box-shadow:0 0 0 18px rgba(79,195,247,0)}}
+
+/* ---------- Home: stats + image map ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:34px 0 10px}
+.stat{padding:22px;border-radius:20px;background:var(--card);text-align:center;box-shadow:var(--shadow);border-bottom:5px solid var(--sky)}
+html[data-theme="dark"] .stat{background:#0f2238}
+.stat b{display:block;font:700 2.4rem "Outfit",sans-serif;color:var(--blue-deep)}
+html[data-theme="dark"] .stat b{color:var(--sky)}
+.stat span{font:600 .78rem "Montserrat",sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.imap{margin-top:30px;text-align:center}
+.imap img{max-width:100%;height:auto;border-radius:26px;box-shadow:var(--shadow);border:4px solid var(--sky)}
+.imap figcaption{margin-top:10px;font-size:.88rem;color:var(--muted)}
+.welcome-note{margin-top:26px;padding:20px 26px;border-radius:20px;background:var(--card);box-shadow:var(--shadow);border-left:6px solid var(--blue)}
+html[data-theme="dark"] .welcome-note{background:#0f2238}
+
+/* ---------- Lists ---------- */
+.panel{padding:26px 30px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);margin:24px 0}
+.panel h3{color:var(--navy);font-size:1.25rem;margin-bottom:12px}
+html[data-theme="dark"] .panel h3{color:var(--sky)}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+ol.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;position:relative;padding:12px 16px 12px 62px;border-radius:14px;background:var(--blue-soft)}
+ol.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 1rem "Outfit",sans-serif;color:#fff;background:linear-gradient(135deg,var(--blue-deep),var(--sky))}
+ol.roman{padding-left:26px;list-style:upper-roman}
+ol.roman li::marker{color:var(--blue);font-weight:700}
+ul.plain{padding-left:22px;list-style:disc}
+ul.plain li::marker{color:var(--sky);font-size:1.2em}
+ul.custom{list-style:none;display:grid;gap:8px}
+ul.custom li{padding-left:34px;position:relative}
+ul.custom li::before{content:"✦";position:absolute;left:4px;color:var(--sky);font-size:1.1rem;animation:twinkle 3s infinite}
+ul.custom.heart li::before{content:"💙";font-size:.95rem;animation:none}
+ul.custom.check li::before{content:"✔";color:#2e7d32;animation:none}
+ul.custom.arrow li::before{content:"➜";color:var(--blue);animation:none}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:8px 22px}
+dl.facts dt{font:600 .82rem "Montserrat",sans-serif;color:var(--blue-deep);text-transform:uppercase;letter-spacing:1px}
+dl.facts dd{margin:0}
+
+/* ---------- TOC + back anchors ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px;padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);position:sticky;top:70px;z-index:20}
+html[data-theme="dark"] .toc{background:#0f2238}
+.toc strong{font:600 .8rem "Montserrat",sans-serif;align-self:center;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.toc a{padding:6px 14px;border-radius:99px;background:var(--blue-soft);color:var(--blue-deep);font:600 .82rem "Montserrat",sans-serif;transition:.25s}
+.toc a:hover{background:var(--sky);color:var(--navy)}
+.anchor-back{display:inline-block;margin-top:10px;font:600 .8rem "Montserrat",sans-serif;color:var(--blue)}
+.anchor-back:hover{text-decoration:underline}
+section[id]{scroll-margin-top:130px}
+
+/* ---------- Tables (extra) ---------- */
+table.modern caption{caption-side:top;padding:14px 22px;text-align:left;font:400 1.15rem "Pacifico",cursive;color:var(--navy);background:var(--blue-soft)}
+html[data-theme="dark"] table.modern caption{color:var(--sky);background:#10253b}
+table.modern tfoot td{background:var(--blue-soft);font-size:.85rem;color:var(--muted);border-top:2px solid var(--sky)}
+table.modern th[rowspan],table.modern th[colspan]{text-align:center;border:1px solid rgba(255,255,255,.25)}
+table.modern td[rowspan]{background:var(--blue-soft);font-weight:700;color:var(--blue-deep);text-align:center;vertical-align:middle;border-right:1px solid var(--line)}
+html[data-theme="dark"] table.modern td[rowspan]{background:#10253b;color:var(--sky)}
+table.modern td.center{text-align:center}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;min-width:140px}
+.bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue-deep),var(--sky));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.go span{width:var(--w)}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;font:600 .75rem "Montserrat",sans-serif;background:var(--blue-soft);color:var(--blue-deep)}
+
+/* ---------- Timeline ---------- */
+ol.timeline{list-style:none;position:relative;margin:30px 0;padding-left:34px}
+ol.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;border-radius:4px;background:linear-gradient(var(--blue-deep),var(--sky))}
+ol.timeline li{position:relative;margin-bottom:22px;padding:16px 22px;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+html[data-theme="dark"] ol.timeline li{background:#0f2238}
+ol.timeline li::before{content:"";position:absolute;left:-31px;top:20px;width:18px;height:18px;border-radius:50%;background:var(--sky);border:4px solid var(--blue-deep)}
+ol.timeline time{font:600 .82rem "Outfit",sans-serif;color:var(--blue)}
+ol.timeline h3{font-size:1.1rem;color:var(--navy)}
+html[data-theme="dark"] ol.timeline h3{color:#e6f1fb}
+
+/* ---------- Accordion ---------- */
+details.acc{margin:14px 0;border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;border-left:6px solid var(--blue)}
+details.acc summary{cursor:pointer;padding:16px 22px;font:600 1rem "Montserrat",sans-serif;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:10px}
+html[data-theme="dark"] details.acc summary{color:#e6f1fb}
+details.acc summary::after{content:"＋";color:var(--blue);font-size:1.3rem;transition:.3s}
+details.acc[open] summary::after{content:"－"}
+details.acc .acc-body{padding:0 22px 18px}
+
+/* ---------- Family tree ---------- */
+.tree,.tree ul{list-style:none;padding-left:0}
+.tree{display:flex;justify-content:center;overflow-x:auto;padding:10px 0 20px}
+.tree ul{display:flex;justify-content:center;padding-top:26px;position:relative}
+.tree li{position:relative;text-align:center;padding:26px 10px 0}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:26px;border-top:3px solid var(--sky)}
+.tree li::after{right:auto;left:50%;border-left:3px solid var(--sky)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:3px solid var(--sky);border-radius:0 12px 0 0}
+.tree li:first-child::after{border-radius:12px 0 0 0}
+.tree ul::before{content:"";position:absolute;top:0;left:50%;height:26px;border-left:3px solid var(--sky)}
+.tree .node{display:inline-block;padding:10px 20px;border-radius:16px;background:linear-gradient(135deg,var(--blue-deep),var(--blue));color:#fff;font:600 .9rem "Montserrat",sans-serif;box-shadow:var(--shadow);transition:.3s}
+.tree .node:hover{transform:scale(1.08);background:linear-gradient(135deg,var(--blue),var(--sky))}
+.tree .node.me{background:linear-gradient(135deg,var(--sky),#ffe082);color:var(--navy);outline:3px solid var(--blue-deep)}
+
+/* ---------- Gallery extras ---------- */
+.sound-card{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:22px 26px;border-radius:24px;background:linear-gradient(135deg,var(--navy),var(--blue-deep));color:#fff;box-shadow:var(--shadow);margin-top:20px}
+.eq{display:flex;gap:5px;align-items:flex-end;height:60px}
+.eq i{width:9px;border-radius:4px;background:var(--sky);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){height:30%}.eq i:nth-child(2){height:80%;animation-delay:.2s}.eq i:nth-child(3){height:55%;animation-delay:.4s}.eq i:nth-child(4){height:95%;animation-delay:.1s}.eq i:nth-child(5){height:45%;animation-delay:.3s}
+@keyframes eq{50%{transform:scaleY(.35)}}
+.sound-card audio{width:100%;margin-top:8px}
+.shot .media{cursor:zoom-in}
+.video-shot .media{cursor:auto}
+.lightbox{position:fixed;inset:0;z-index:500;display:none;place-items:center;padding:4vw;background:rgba(3,10,20,.92)}
+.lightbox.open{display:grid}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:18px;box-shadow:0 20px 60px #000;animation:zoom .35s}
+.lightbox p{color:#fff;text-align:center;margin-top:12px}
+.lightbox button{position:absolute;top:20px;right:24px;width:46px;height:46px;border-radius:50%;border:0;background:var(--sky);color:var(--navy);font-size:1.4rem;cursor:pointer}
+@keyframes zoom{from{transform:scale(.8);opacity:0}}
+
+/* ---------- Contact / author ---------- */
+.author-card{display:grid;grid-template-columns:130px 1fr;gap:26px;align-items:center;padding:28px;border-radius:26px;background:var(--card);box-shadow:var(--shadow);border-top:6px solid var(--sky);margin-bottom:30px}
+.author-card .avatar{width:130px;height:130px;font-size:3rem}
+.author-card address{font-style:normal}
+.contact-form{display:grid;gap:16px;padding:28px;border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
+.contact-form label{font:600 .82rem "Montserrat",sans-serif;color:var(--blue-deep);letter-spacing:.5px}
+.contact-form input,.contact-form textarea,.contact-form select{background:var(--ice);width:100%;margin-top:6px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;font:inherit;transition:.25s}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:0;border-color:var(--sky);box-shadow:0 0 0 4px rgba(79,195,247,.25)}
+.contact-form .err{display:none;margin-top:4px;font-size:.8rem;color:#c62828}
+.contact-form .invalid input,.contact-form .invalid textarea{border-color:#c62828}
+.contact-form .invalid .err{display:block}
+.contact-form button{justify-self:start;border:0;cursor:pointer;margin:0}
+.counter{font-size:.78rem;color:var(--muted);text-align:right}
+
+/* ---------- Footer ---------- */
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;max-width:1100px;margin:0 auto 22px;text-align:left}
+.footer-grid h4{font:600 .8rem "Montserrat",sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--sky);margin-bottom:8px}
+.footer-grid a{display:block;padding:2px 0;color:var(--sky-soft)}
+.footer-grid a:hover{color:#fff;text-decoration:underline}
+.footer-grid address{font-style:normal;line-height:1.8}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+
+@media(max-width:720px){
+ .author-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+ .sound-card{grid-template-columns:1fr}
+ .toc{position:static}
+ .tools{margin-left:0}
+}
+@media print{.navbar,.music-btn,.to-top,.tools,#toasts,.toc{display:none!important}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.bubbles{display:none}}
+
+/* ---------- v6: new colour layer (no more plain white) ---------- */
+body{background-image:radial-gradient(rgba(13,71,161,.10) 1.6px,transparent 2px);background-size:26px 26px}
+html.hc body{background-image:none}
+.wave path{fill:var(--ice)}
+.avatar{border-color:var(--card)}
+.panel,.detail,.hobby,.table-wrap,.stat,.welcome-note,.author-card,ol.timeline li,details.acc{border:1px solid rgba(25,118,210,.18)}
+.stat{border-bottom:5px solid var(--amber)}
+.detail{border-left-color:var(--blue)}
+.btn{background:linear-gradient(135deg,var(--sky),#81d4fa)}
+.btn.ghost{background:transparent}
+
+/* ---------- Pop-up windows (social media + school map) ---------- */
+.pop{position:fixed;inset:0;z-index:450;display:none;place-items:center;padding:5vw;background:rgba(5,16,30,.78);backdrop-filter:blur(6px)}
+.pop.open{display:grid}
+.pop-box{position:relative;width:min(460px,100%);max-height:88vh;overflow:auto;padding:34px 30px 30px;border-radius:28px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);border-top:6px solid var(--amber);animation:zoom .35s}
+.pop-box h3{font-size:1.5rem;color:var(--navy);margin:4px 0 6px}
+html[data-theme="dark"] .pop-box h3{color:var(--sky)}
+.pop-box p{color:var(--muted)}
+.pop-close{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:var(--sky);color:var(--navy);font-size:1.1rem;cursor:pointer}
+.pop-icon{font-size:3rem}
+.pop-box .btn{margin-top:18px}
+.social-list{list-style:none;display:grid;gap:12px;margin-top:20px;text-align:left}
+.soc{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;color:#fff;font:600 1rem "Montserrat",sans-serif;transition:.25s;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.soc small{display:block;font:400 .78rem "Poppins",sans-serif;opacity:.92}
+.soc:hover{transform:translateX(6px) scale(1.02)}
+.soc .si{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(255,255,255,.22)}
+.soc.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}.soc.fb{background:#1877f2}.soc.tt{background:#161823}.soc.gh{background:#24292f}.soc.li{background:#0a66c2}
+
+/* "Click here" pills (outside the picture) */
+.click-pill{display:inline-block;border:2px solid #ffe082;cursor:pointer;font:700 1rem/1.3 "Montserrat",sans-serif;color:#fff;background:linear-gradient(135deg,#ff9800,#ff5722);padding:9px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(255,87,34,.45);animation:pillBounce 1.6s ease-in-out infinite;transition:filter .2s}
+.click-pill:hover{filter:brightness(1.1)}
+.click-pill.big{font-size:1.2rem;padding:14px 32px}
+@keyframes pillBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.profile-col{display:flex;flex-direction:column;align-items:center;gap:40px;width:100%;max-width:360px}
+.profile-frame{cursor:pointer}
+.logo-link{display:grid;justify-items:center;gap:10px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.logo-link .logo-box{transition:.25s}
+.logo-link:hover .logo-box{transform:scale(1.07)}
+.logo-link .click-pill{font-size:1rem;padding:8px 18px}
+
+/* ---------- Family photos ---------- */
+.fam-photos{display:grid;justify-items:center;gap:0;margin:26px 0 34px}
+.fam-card{margin:0;padding:10px 10px 0;border-radius:26px;background:linear-gradient(135deg,var(--blue-deep),var(--sky));box-shadow:var(--shadow);transition:.35s;text-align:center}
+.fam-card:hover{transform:translateY(-6px)}
+.fam-card .media{border-radius:18px;aspect-ratio:4/5}
+.fam-card figcaption{padding:11px 8px 12px;color:#fff;font-weight:600;font-size:.95rem}
+.fam-parents{width:min(100%,640px)}
+.fam-parents .media{aspect-ratio:16/10}
+.fam-parents .ph{font-size:5rem}
+.fam-line{width:0;height:34px;border-left:3px dashed var(--blue)}
+.fam-kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;width:100%;max-width:900px}
+.fam-card.me{box-shadow:0 0 0 4px var(--amber),var(--shadow)}

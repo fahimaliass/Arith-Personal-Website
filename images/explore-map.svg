@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-label="Clickable map of Fahim's website sections">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a2540"/><stop offset=".55" stop-color="#0d47a1"/><stop offset="1" stop-color="#1976d2"/></linearGradient>
+    <linearGradient id="orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f2fd"/><stop offset="1" stop-color="#4fc3f7"/></linearGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#fff" opacity=".18"/></pattern>
+  </defs>
+  <rect width="900" height="430" fill="url(#bg)"/>
+  <rect width="900" height="430" fill="url(#dots)"/>
+  <g stroke="#bfe6fb" stroke-width="3" stroke-dasharray="8 8" opacity=".6" fill="none">
+    <path d="M150 125 H450 H750"/><path d="M150 125 Q200 250 300 305"/><path d="M450 125 Q380 240 300 305"/><path d="M450 125 Q520 240 600 305"/><path d="M750 125 Q700 250 600 305"/><path d="M300 305 H600"/>
+  </g>
+  <g font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">
+    <circle cx="150" cy="125" r="62" fill="url(#orb)"/><text x="150" y="140" font-size="46">👤</text><text x="150" y="215">Biodata</text>
+    <circle cx="450" cy="125" r="62" fill="url(#orb)"/><text x="450" y="140" font-size="46">💼</text><text x="450" y="215">Experience</text>
+    <circle cx="750" cy="125" r="62" fill="url(#orb)"/><text x="750" y="140" font-size="46">🎓</text><text x="750" y="215">Education</text>
+    <circle cx="300" cy="305" r="62" fill="url(#orb)"/><text x="300" y="320" font-size="46">👨‍👩‍👧‍👦</text><text x="300" y="395">Family</text>
+    <circle cx="600" cy="305" r="62" fill="url(#orb)"/><text x="600" y="320" font-size="46">📷</text><text x="600" y="395">Gallery</text>
+  </g>
+</svg>
